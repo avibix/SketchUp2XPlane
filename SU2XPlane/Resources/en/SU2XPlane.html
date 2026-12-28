@@ -1,0 +1,283 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+  <meta http-equiv="content-language" content="en">
+  <meta name="description" content="X-Plane plugin for SketchUp">
+  <meta name="keywords" content="X-Plane, simulator, scenery, SketchUp">
+  <title>SketchUp2XPlane</title>
+  <meta name="author" content="Jonathan Harris">
+  <style type="text/css">
+.banner { font-family: Arial,Helvetica,sans-serif; background-color: lightskyblue; text-align: left; height: 32px; }
+.dnl { font-family: Arial,Helvetica,sans-serif; font-size: small; background-color: lightskyblue; }
+samp { font-family: Arial,Helvetica,sans-serif; }
+h2 { font-family: Arial,Helvetica,sans-serif; }
+h3 { font-family: Arial,Helvetica,sans-serif; }
+h4 { font-family: Arial,Helvetica,sans-serif; }
+h5 { font-family: Arial,Helvetica,sans-serif; }
+ul { margin: 0; }
+  </style>
+</head>
+<body>
+<table style="width: 100%;" border="0" cellpadding="2">
+  <tbody>
+    <tr>
+      <td class="banner">Marginal &rarr; <a href="http://marginal.org.uk/x-planescenery/">X-Plane
+Scenery</a> &rarr; <a href="http://marginal.org.uk/x-planescenery/tools.html">Tools</a> &rarr; SketchUp2XPlane</td>
+    </tr>
+  </tbody>
+</table>
+<hr>
+
+<h2>X-Plane plugin for SketchUp</h2>
+
+<h3>Overview</h3>
+<p><a href="http://www.sketchup.com/" target="_blank">SketchUp</a> is a free (as in beer) 3D object editor for Windows and MacOS.</p>
+<p>This SketchUp plugin imports and exports models in X-Plane v9/v10 <code>.obj</code> format.</p>
+
+<h3>Creating X-Plane objects</h3>
+<p>If you are making a scenery object then, before you start, you can get a photo of the area that you're about to model:</p>
+<ul>
+  <li>Choose <samp>Window&nbsp;&rarr; Model&nbsp;Info&nbsp;&rarr; Geo-location&nbsp;&rarr; Add&nbsp;Location&#8230;</samp></li>
+</ul>
+<p>Create your model in SketchUp out of Rectangles, Circles and Arcs. Save the SketchUp <code>.skp</code> file in the aircraft or scenery folder where you want the X-Plane <code>.obj</code> file to end up.</p>
+<p>In an image editor application create one texture file that is like a &ldquo;<a href="http://en.wikipedia.org/wiki/Collage" target="_blank">collage</a>&rdquo; of all of the textures that you need in your model. The height and width of the texture file must be powers of two (<i>eg</i> 128, 256, 512, 1024, 2048) but it doesn't have to be square. Save the texture file in 32 bit or 24 bit PNG format (<i>ie</i> with or without an &ldquo;Alpha&rdquo; channel) in the aircraft or scenery folder where you want the X-Plane <code>.obj</code> file to end up.</p>
+<p>In SketchUp, create a new &ldquo;Material&rdquo; for your texture file:<p>
+<ul>
+  <li>Choose <samp>Window&nbsp;&rarr; Materials</samp></li>
+  <li>Windows: Press the <samp>Create&nbsp;Material&#8230;</samp> button, then check <samp>Use&nbsp;texture&nbsp;image</samp> and select your texture file</li>
+  <li>Mac OS: Choose the <samp>Texture&nbsp;Palettes</samp> tab, then choose <samp>Colors&nbsp;In&nbsp;Model</samp> from the drop-down menu. At the bottom of the dialog choose <samp>Color&nbsp;&rarr; New&nbsp;Texture&#8230;</samp> and select your texture file</li>
+  <li>Specify an approximate width and height</li>
+</ul>
+<p>Use the <samp>Paint Bucket</samp> tool to apply your one texture file to every face in your model. Use <samp>Context&nbsp;menu&nbsp;&rarr; Texture&nbsp;&rarr; Position</samp> to map the correct portion of this texture file to each face. (If you don't see the <samp>Texture</samp> entry in the context menu choose <samp>Context&nbsp;menu&nbsp;&rarr; Reverse&nbsp;Faces</samp> and try again).</p>
+<p>If you want both sides of a face to be displayed in X-Plane then apply the <samp>Paint Bucket</samp> tool twice; once on each side of the face. You can use the <samp>Window&nbsp;&rarr; Entity&nbsp;Info</samp> panel to see which texture(s) are currently assigned to the two sides of the currently selected face.</p>
+<p>You can use <samp>Tools&nbsp;&rarr; Highlight&nbsp;Untextured</samp> to help you with texturing. This doesn't change how your model will appear in X-Plane, but it does highlight in SketchUp any problems with your texturing:</p>
+<ul style="list-style-type: circle">
+  <li>Untextured faces are coloured red. This helps you to identify these faces.</li>
+  <li>For faces that are textured on just one side, the other side is hidden (by setting the opacity to 0). This helps you see if you've textured the wrong side of any faces. Use <samp>Context&nbsp;menu&nbsp;&rarr; Reverse&nbsp;Faces</samp> on the face if you have.</li>
+</ul>
+
+<h4>Tutorials</h4>
+<p>See <a href="http://www.youtube.com/watch?v=LFgdsfCN99o" target="_blank">this</a> tutorial for how to quickly build an object (a hangar) for X-Plane, and <a href="http://www.youtube.com/watch?v=Sxi_ZHyR5Bo" target="_blank">this</a> tutorial for how to texture it.</p>
+<p>See <a href="http://www.youtube.com/watch?v=HHsRRLCAOm8" target="_blank">this</a> tutorial for how to position a texture on a curved surface. (Or you can enable <samp>View&nbsp;&rarr; Hidden&nbsp;Geometry</samp> and then select one face of the surface at a time and position the texture on each face).</p>
+
+
+<h3>Attributes</h3>
+<p>This plugin adds an <samp>X-Plane</samp> entry to the context menu. These options can be used when you have face(s) selected:</p>
+<dl>
+  <dt><samp>Animation</samp></dt>
+  <dd>See below.</dd>
+  <dt>&nbsp;</dt>
+  <dt><samp>Ground</samp></dt>
+  <dd>Controls whether the face is rendered with &ldquo;polygon offsetting&rdquo; in X-Plane and, in X-Plane v10, is draped over the terrain.<br>
+Use this on faces that lie flat on the ground to prevent Z-buffer thrashing in X-Plane. Don't use this option for other faces.</dd>
+  <dt>&nbsp;</dt>
+  <dt><samp>Hard</samp></dt>
+  <dd>Controls whether aircraft can land on and/or collide with this face in X-Plane.<br>
+Making faces &ldquo;hard&rdquo; is expensive so use this sparingly. Vertical &ldquo;hard&rdquo; faces don't work as you might expect; if you want to make a building collidable just use this option on the roof, not on the sides.</dd>
+  <dt>&nbsp;</dt>
+  <dt><samp>Hard Deck</samp></dt>
+  <dd>As above, but aircraft can also fly underneath this face in X-Plane.</dd>
+  <dt>&nbsp;</dt>
+  <dt><samp>Shiny</samp></dt>
+  <dd>Controls whether the face is rendered as shiny in X-Plane.</dd>
+  <dt>&nbsp;</dt>
+  <dt><samp>Translucent</samp></dt>
+  <dd>This is a hint to X-Plane that the face is textured with a translucent texture.<br>
+    Use this on faces through which you want to see other faces from the same model - e.g. on tinted windows.<br>
+    Don't use this on opaque (normal) faces or on faces that represent a group of things with gaps between them - e.g. railings, leaves, etc.</dd>
+  <dt>&nbsp;</dt>
+  <dt><samp>Invisible</samp></dt>
+  <dd>Controls whether the face is visible in X-Plane. Use this in conjunction with <samp>Hard</samp> or <samp>Hard Deck</samp> to create a simplified version of your model for the purpose of collision detection.</dd>
+</dl>
+
+<h3>Lights</h3>
+<p>Use the Text Tool to create lights:</p>
+<ul>
+  <li>First, use the <samp>Tape Measure</samp> tool to create a &ldquo;Guide Point&rdquo; at the location where you want the light to appear.</li>
+  <li>Choose <samp>Tools&nbsp;&rarr; Text</samp>.</li>
+  <li>Select the Guide Point that you just created, then drag your mouse (which creates an arrow pointing to your Guide Point) and click.</li>
+  <li>Type in one of the light types documented <a href="http://developer.x-plane.com/?article=obj8-file-format-specification#GEOMETRY_COMMANDS" target="_blank">here</a> - i.e. <code>LIGHT_NAMED</code>, <code>LIGHT_CUSTOM</code>, <code>LIGHT_PARAM</code>, <code>LIGHT_SPILL_CUSTOM</code>, <code>smoke_black</code> or <code>smoke_white</code>.</li>
+  <li>Also type in any parameters required, but omit the <code>&lt;x&gt; &lt;y&gt; &lt;z&gt;</code> parameters since this plugin will supply values for these parameters.<br>
+Note: For lights of type <code>LIGHT_NAMED</code> and <code>LIGHT_PARAM</code> the file <code>X-Plane/Resources/bitmaps/world/lites/lights.txt</code> lists the usable values for the <code>&lt;name&gt;</code> parameter.</li>
+</ul>
+<p>There are some worked example models of lights <a href="http://marginal.org.uk/x-planescenery/SUlight.zip">here</a>.</p>
+
+<h3>Animations</h3>
+<p>X-Plane supports two kinds of animations; moving/rotating and hiding/showing. Both kinds of animation are controlled from a single dialog in SketchUp:</p>
+<ul>
+  <li>Select the object(s) that you want to animate.</li>
+  <li>Choose <samp>Context&nbsp;menu&nbsp;&rarr; X-Plane&nbsp;&rarr; Animation&#8230;</samp></li>
+</ul>
+<p>SketchUp groups the objects(s) that you selected into a &ldquo;Component&rdquo; (displayed as a rectangular box) and pops up an &ldquo;X-Plane Animation&rdquo; dialog, described below.</p>
+<p>There are some worked example models of animations <a href="http://marginal.org.uk/x-planescenery/SUanimation.zip">here</a>.</p>
+
+<h4>&ldquo;DataRefs&rdquo;</h4>
+<p>You can use the the simulator &ldquo;DataRefs&rdquo; of type &ldquo;int&rdquo;, &ldquo;float&rdquo; or &ldquo;double&rdquo; listed <a href="http://www.xsquawkbox.net/xpsdk/docs/DataRefs.html" target="_blank">here</a> to drive either kind of animation.<p>
+<ul style="list-style-type: circle">
+  <li>DataRefs of type &ldquo;int&rdquo; give whole number values, usually representing yes/no or on/off states, and so tend to be suitable for hiding/showing type animations.</li>
+  <li>DataRefs of type &ldquo;float&rdquo; and &ldquo;double&rdquo; give fractional values and can be suitable for both types of animation.</li>
+  <li>DataRefs listed with &ldquo;[<i>n</i>]&rdquo; after their type are &ldquo;arrays&rdquo; which contain multiple values, the meaning of which depends on the DataRef. You will need to choose which of the <i>n</i> values that you want to use for your animation.<br>
+e.g. sim/flightmodel2/doors/angle_now_deg is listed as being of type &ldquo;float[<i>doors</i>]&rdquo; - for this DataRef each array value represents the rotation angle of one landing gear door.</li>
+</ul>
+<p>The DataRefs are grouped logically by name. Some examples:</p>
+<dl>
+  <dt>sim/aircraft/...</dt>
+  <dd>Values obtained from the <code>.acf</code> file of the aircraft that the user is piloting.</dd>
+  <dt>&nbsp;</dt>
+  <dt>sim/cockpit/... &amp; sim/cockpit2/...</dt>
+  <dd>The state of cockpit instruments and switches in the aircraft that the user is piloting.<br>
+    <small>(sim/cockpit/... is deprecated; use sim/cockpit2/... for new models).</small></dd>
+  <dt>&nbsp;</dt>
+  <dt>sim/flightmodel/... &amp; sim/flightmodel2/...</dt>
+  <dd>The state of the engines, wings, landing gear etc of the aircraft that the user is piloting.<br>
+    <small>(sim/flightmodel/... is deprecated; use sim/flightmodel2/... for new models).</small></dd>
+  <dt>&nbsp;</dt>
+  <dt>sim/graphics/...</dt>
+  <dd>Various rendering settings and world state unrelated to the aircraft that the user is piloting.
+    <ul style="list-style-type: circle">
+      <li>sim/graphics/scenery/percent_lights_on is useful if you want to animate something that changes at dawn and dusk.</li>
+    </ul>
+  </dd>
+  <dt>&nbsp;</dt>
+  <dt>sim/time/...</dt>
+  <dd>Time values unrelated to the aircraft that the user is piloting.
+    <ul style="list-style-type: circle">
+      <li>sim/time/total_running_time_sec is useful if you want to create an indefinitely repeating animation since it just counts seconds.</li>
+      <li>sim/time/local_time_sec is useful if you want to animate something that depends on the time of day.</li>
+      <li>sim/time/local_date_days is useful if you want to animate something that depends on the time of year.</li>
+    </ul>
+  </dd>
+</dl>
+<p>You can use the <a href="http://wiki.x-plane.com/DataRefEditor" target="_blank">DataRefEditor</a> X-Plane plugin to monitor the value of any of these DataRefs in X-Plane.</p>
+
+<h4>Moving / Rotating</h4>
+<p>If you want your object(s) to rotate (not just move side-to-side) then you need to specify the point about which the rotation should occur - the &ldquo;center of rotation&rdquo;. This point is specified in SketchUp using the &ldquo;origin&rdquo; of the Component's &ldquo;axes&rdquo;:</p>
+<ul>
+  <li>First, use the <samp>Tape Measure</samp> tool to create a &ldquo;Guide Point&rdquo; at the center of rotation.</li>
+  <li>Click on the Component and choose <samp>Context&nbsp;menu&nbsp;&rarr; Change&nbsp;Axes</samp>.<br>
+SketchUp shows the current location and orientation of the Component's axes.</li>
+  <li>SketchUp also shows new axes at the mouse cursor. Move the mouse cursor to the Guide Point that you just created and click to set the new axes' origin.</li>
+  <li>Click twice more to set the orientation of the Component's red and green axes. (Its usually least confusing if you orientate them parallel to the global red and green axes).</li>
+</ul>
+<p>Moving / Rotating animations use the concept of a &ldquo;<a href="http://en.wikipedia.org/wiki/Key_frame#As_applied_to_motion" target="_blank">Keyframe</a>&rdquo; which is a position and a corresponding DataRef value. You specify two or more Keyframes and X-Plane will interpolate or extrapolate to create a smooth transition between the positions based on the current value of the DataRef  (this is known as &ldquo;<a href="http://en.wikipedia.org/wiki/Tweening" target="_blank">tweening</a>&rdquo;).</p>
+
+<p>In the &ldquo;X-Plane Animation&rdquo; dialog specify:</p>
+<ul>
+  <li>The name of the DataRef that drives the animation -<br>
+    one of the DataRefs of type &ldquo;int&rdquo;, &ldquo;float&rdquo; or &ldquo;double&rdquo; listed <a href="http://www.xsquawkbox.net/xpsdk/docs/DataRefs.html" target="_blank">here</a>.</li>
+  <li>If the DataRef is listed with &ldquo;[<i>n</i>]&rdquo; after its type, the array index number.</li>
+  <li>The DataRef values for each Keyframe.<br>
+    You must specify DataRef values in ascending order.</li>
+  <li>The animated object(s) position in each Keyframe.<br>
+    Use the SketchUp <samp>Move</samp> and/or <samp>Rotate</samp> tools to change the position of the Component that contains your objects, then press one of the <samp>(Set)</samp> buttons to specify that position.<br>
+    When using the <samp>Rotate</samp> tool you are unlikely to get the results that you expect in X-Plane unless you rotate the Component about its precise axes' origin; so use the Guide Point that you created above.  Avoid rotations of 180&deg; or greater between Keyframes - either SketchUp or this plugin will often go the short way round.</li>
+  <li>A &ldquo;Loop&rdquo; value, if required.<br>
+    When you specify a Loop value the DataRef's value in X-Plane is divided by the Loop value, and the remainder is used to drive the animation.</li>
+</ul>
+<p>You can use the <samp>(+)</samp> and <samp>(&#8722;)</samp> buttons to add or delete Keyframes if required. Use the <samp>Recall</samp> buttons to recall the position associated with a Keyframe.</p>
+<p>Drag the <samp>Preview</samp> slider to visualise how the animated object(s) will move between Keyframe positions in X-Plane. The number to the right of the slider is the DataRef value that corresponds to the animated object(s)' current position. If the Preview slider is disabled this means you haven't correctly specified some of the required information in this dialog. If your object(s) don't animate as you expected then review your Component's axes, Keyframe positions and/or DataRef values.</p>
+
+<h4>Hiding / Showing</h4>
+<p>You can selectively hide objects based on a DataRef's value in X-Plane. In the &ldquo;X-Plane Animation&rdquo; dialog press the bottom <samp>(+)</samp> button and specify:</p>
+<ul>
+  <li>The name of the DataRef that drives the animation -<br>
+    Use one of the DataRefs of type &ldquo;int&rdquo;, &ldquo;float&rdquo; or &ldquo;double&rdquo; listed <a href="http://www.xsquawkbox.net/xpsdk/docs/DataRefs.html" target="_blank">here</a>.</li>
+  <li>If the DataRef is listed with &ldquo;[<i>n</i>]&rdquo; after its type, the array index number.</li>
+  <li>The range of DataRef values that should cause your object(s) to be hidden.</li>
+</ul>
+<p>You can specify multiple conditions - use the <samp>(+)</samp> and <samp>(&#8722;)</samp> buttons to add or delete conditions. You can also specify that a previously hidden object be shown. The last condition that is active &ldquo;wins&rdquo; (<i>i.e.</i> conditions don't &ldquo;stack up&rdquo;) so the order of conditions is significant.</p>
+
+<h4>Complex animations</h4>
+<p>Complex animations can be modelled using a hierarchy of Components. Often the physical nature of the object that you're modelling will dictate the hierarchy; for example an aircraft's aileron trim tab is attached to its aileron (and so moves as the aileron rotates) so should be modelled as a &ldquo;child&rdquo; animation of the aileron animation. To create a child animation:</p>
+<ul>
+  <li>Double-click on the existing (&ldquo;parent&rdquo;) animation to open it.</li>
+  <li>Select the object(s) that you want to animate. (This can be all of the object(s) in the Component or a subset - in our example we would select just the trim tab not the whole aileron).</li>
+  <li>Choose <samp>Context&nbsp;menu&nbsp;&rarr; X-Plane&nbsp;&rarr; Animation&#8230;</samp> and proceed as described above.</li>
+</ul>
+<p>Use the Outliner dialog (<samp>Window&nbsp;&rarr; Outliner</samp>) to visualise the Component hierarchy. You can change the parent/child relationships between Components by dragging entries up and down in this window.</p>
+
+<h3>Exporting to X-Plane</h3>
+<p>If you have not already done so, choose <samp>File&nbsp;&rarr; Save&nbsp;As&#8230;</samp> and save the <code>.skp</code> file in the aircraft or scenery folder where you want the X-Plane <code>.obj</code> file to end up.</p>
+<p>If you have loaded a terrain photo from Google Earth then you need to hide it before exporting:</p>
+<ul>
+  <li>Choose <samp>Window&nbsp;&rarr; Layers</samp>.</li>
+  <li>In the <samp>Layers</samp> panel ensure that &ldquo;Google Earth Terrain&rdquo; and &ldquo;Google Earth Snapshot&rdquo; are both unchecked.</li>
+  <li>If you loaded the terrain photo before you started modelling then you can read the co-ordinates where your model should be placed in <a href="http://marginal.org.uk/x-planescenery/tools.html" target="_blank">OverlayEditor</a> or <a href="http://developer.x-plane.com/tools/worldeditor/" target="_blank">WED</a> from the <samp>Window&nbsp;&rarr; Model&nbsp;Info&nbsp;&rarr; Geo-location</samp> panel.</li>
+</ul>
+<p>Then:</p>
+<ul>
+  <li>Choose <samp>File&nbsp;&rarr; Export&nbsp;X-Plane&nbsp;Object</samp></li>
+</ul>
+<p>The object is created in the same folder and with the same name as the current SketchUp file, but with a <code>.obj</code> extension. If your model containes embedded textures (for example if it was downloaded from Google 3D Warehouse) then copies of these textures are created in the same folder.</p>
+<p>If you see any warnings then X-Plane probably won't display your model as you intended.</p>
+
+<h3>Troubleshooting</h3>
+
+<h4>&ldquo;Can't read DDS files. Convert <i>texture</i>.dds to PNG format&rdquo;</h4>
+<p>X-Plane supports texture files in PNG and DDS format, but SketchUp doesn't understand DDS files.</p>
+<ul>
+  <li>In Explorer or Finder locate the DDS file that SketchUp is complaining about and open it in an image editor that understands DDS files.</li>
+  <li>Save/export the texture in PNG format to the same folder as the DDS file and with the name <i>texture</i>.png.</li>
+</ul>
+
+<h4>&ldquo;Can't read texture file <i>texture</i>.png&rdquo;</h4>
+<p>X-Plane <code>.obj</code> files contain the name and path of their associated texture file. The path to the texture file is relative to the location of the <code>.obj</code> file. So if you move the <code>.obj</code> file you need to move the associated texture file with it and/or edit the <code>.obj</code> file in a text editor and adjust the path.</p>
+
+<h4>&ldquo;Warning: Texture height is not a power of two&rdquo; or &ldquo;Warning: Texture width is not a power of two&rdquo;</h4>
+<p>The height and width of the texture file must be a power of two - i.e. 128, 256, 512, 1024, 2048 (but it doesn't have to be square).</p>
+<ul>
+  <li>Resize/rescale your texture file in an image editing app so that the height and width are a power of two and re-save/re-export it.</li>
+  <li>In SketchUp choose <samp>Tools &rarr; Reload&nbsp;Textures</samp>.</li>
+</ul>
+
+<h4>&ldquo;Warning: You used multiple texture files. Using file <i>texture</i>.png from material <i>material</i>&rdquo;</h4>
+<p>X-Plane requires that you use only one texture file, but you used more than one texture file to texture the faces in your model.</p>
+<ul>
+  <li>Ensure that any unwanted layers are hidden in the <samp>Layers</samp> window, including the &ldquo;Location Snapshot&rdquo; and &ldquo;Location Terrain&rdquo; layers that you will have if you geo-located this model.</li>
+  <li>Delete or hide any unwanted geometry in the model.</li>
+  <li>Open the <samp>Materials</samp> window. On Mac select the &ldquo;Texture Palettes&rdquo; tab which has an icon that looks like a brick.</li>
+  <li>Press the &ldquo;In Model&rdquo; button that looks like a house and review the various materials used in your model and their texture files:</li>
+  <ul>
+    <li>Open the <samp>Model&nbsp;Info</samp> window and choose <samp>Statistics &rarr; Purge&nbsp;Unused</samp> to drop any unused materials/textures from this list. (Note that this will also drop any Components that you haven't used in the model from the <samp>Components</samp> window).</li>
+    <li>Right-click and delete any material that uses a texture other than the single texture that you intend to use for this model. (If you have a &ldquo;Location&nbsp;Snapshot&rdquo; texture it's fine to retain it provided that you've hidden the layers that use it). You will likely need to re-texture some parts of your model.</li>
+    <li>If the file <i>texture</i>.png mentioned in the warning message is in an unexpected location then find the material named <i>material</i> in this list, edit it, and replace its texture file with the correct file.</li>
+    <li>If you have multiple materials in this list that use the same texture as each other choose <samp>Tools &rarr; Reload&nbsp;Textures</samp> to ensure that the materials are all using a current copy of the same texture file.</li>
+  </ul>
+</ul>
+
+<h4>&ldquo;Warning: <i>n</i> faces are untextured&rdquo;</h4>
+<p>You have not applied a texture to all of the faces in your model. Any faces to which you haven't assigned a texture in SketchUp will look bad in X-Plane.</p>
+<ul>
+  <li>Choose <samp>Tools &rarr; Highlight&nbsp;Untextured</samp> to colour the untextured faces bright red. (Note this doesn't affect how they appear in X-Plane).</li>
+  <li>Review your model and either delete or texture the bright red untextured faces as appropriate. Don't forget to examine your model from unusual angles including upside-down.</li>
+</ul>
+<p>It probably doesn't matter if you have a few untextured faces left in your model after review; if you can't find the untextured faces in SketchUp it's unlikely that they'll be visible in X-Plane.<p>
+
+<h3>Limitations</h3>
+<p>Construct your SketchUp model out of Rectangles, Circles, Arcs, Components and Groups only - any other SketchUp types are not exported.</p>
+<p>This plugin does not allow you to create advanced X-Plane scenery primitives, including:</p>
+<ul>
+  <li>Attributes: <i>eg</i> cockpit, materials etc</li>
+  <li>Level Of Detail</li>
+  <li>Manipulators</li>
+</ul>
+
+<h3>License</h3>
+<p>These tools are licensed under the GNU <a rel="license" target="_blank" href="http://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html">GPL</a> license; either version 2 of the license, or (at your option) any later version.</p>
+<p>Use of these tools does not impose any requirement on you to license your work under a GPL license. For the avoidance of doubt, this means that you can license any scenery that you make using these tools under commercial terms (subject to any licensing restrictions on any imported or library objects that you use).</p>
+<p>The author would appreciate a courtesy copy of any commercial scenery that you make using these tools, but you are under no obligation.</p>
+<p>HTML5 <a href="https://github.com/freqdec/fd-slider" target="_blank">slider polyfill</a> <a href="https://raw.githubusercontent.com/freqdec/fd-slider/master/MIT-LICENSE.txt">© 2013 Brian McAllister</a>.</p>
+
+<hr>
+<table style="width: 100%;" border="0" cellpadding="2">
+  <tbody>
+    <tr>
+      <td class="banner">Version 1.70 &copy; 2006-2014 <a href="mailto:x-plane@marginal.org.uk">Jonathan Harris</a>
+        <a rel="license" target="_blank" href="http://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html"><img style="border: 0px solid ; width: 88px; height: 62px; vertical-align: middle;" alt="GPLv2 License" src="http://i.creativecommons.org/l/GPL/2.0/88x62.png"></a></td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

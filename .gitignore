@@ -1,0 +1,9 @@
+*.bak
+*.obj
+*.skb
+*~.skp
+*.rbz
+*.zip
+
+.DS_Store
+Thumbs.db
